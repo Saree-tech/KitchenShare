@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }} | KitchenShare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root { 
+            --primary: #10b981; 
+            --gold: #fbbf24; 
+            --silver: #94a3b8; 
+            --bronze: #92400e; 
+            --bg-color: #f8fafc;
+            --text-main: #1e293b;
+            --white: #ffffff;
+        }
+        
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: var(--bg-color); 
+            margin: 0; 
+            padding: 50px 8%; 
+            color: var(--text-main);
+        }
+
+        .header { text-align: center; margin-bottom: 60px; }
+        .header h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 3.2rem; 
+            margin: 10px 0; 
+            color: #0f172a;
+            letter-spacing: -1px;
+        }
+        
+        .back-link {
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .back-link:hover { opacity: 0.7; }
+
+        .leaderboard-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+            gap: 35px; 
+        }
+        
+        .chef-card { 
+            background: var(--white); 
+            border-radius: 28px; 
+            padding: 40px 25px; 
+            text-decoration: none; 
+            color: var(--text-main); 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            position: relative;
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.04); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #f1f5f9;
+        }
+        
+        .chef-card:hover { 
+            transform: translateY(-12px); 
+            box-shadow: 0 25px 40px -10px rgba(0,0,0,0.1); 
+            border-color: var(--primary);
+        }
+
+        .rank-tag {
+            position: absolute; 
+            top: -15px; 
+            left: 50%; 
+            transform: translateX(-50%);
+            padding: 6px 20px; 
+            border-radius: 50px; 
+            color: white; 
+            font-weight: 800; 
+            font-size: 0.7rem;
+            background: #475569;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        .rank-1 { background: var(--gold); }
+        .rank-2 { background: var(--silver); }
+        .rank-3 { background: var(--bronze); }
+
+        .avatar {
+            width: 120px; 
+            height: 120px; 
+            border-radius: 40px; 
+            background: linear-gradient(135deg, var(--primary) 0%, #34d399 100%);
+            color: white; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            font-size: 3rem; 
+            font-weight: 800; 
+            margin-bottom: 25px; 
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(16, 185, 129, 0.2);
+        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; }
+        
+        .chef-card h3 { margin: 10px 0 5px; font-size: 1.5rem; font-weight: 800; color: #0f172a; }
+        .chef-card .username-tag { color: #94a3b8; margin: 0 0 30px; font-weight: 600; font-size: 0.95rem; }
+
+        .stats { 
+            display: flex; 
+            border-top: 1px solid #f1f5f9; 
+            padding-top: 25px; 
+            width: 100%; 
+        }
+        .stat-box { flex: 1; text-align: center; }
+        .stat-box:not(:last-child) { border-right: 1px solid #f1f5f9; }
+        
+        .stat-box span { display: block; font-weight: 800; color: var(--primary); font-size: 1.3rem; }
+        .stat-box label { font-size: 0.65rem; text-transform: uppercase; color: #94a3b8; letter-spacing: 1px; font-weight: 700; }
+
+        .empty-state {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 100px 40px;
+            background: white;
+            border-radius: 40px;
+            border: 2px dashed #cbd5e1;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <a href="{{ url_for('dashboard') }}" class="back-link">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Back to Kitchen
+        </a>
+        <h1>{{ title }}</h1>
+        <p style="color: #64748b; font-size: 1.1rem; font-weight: 500;">Connecting the world through culinary excellence</p>
+    </div>
+
+    <div class="leaderboard-grid">
+        {% for chef in chefs %}
+        <a href="{{ url_for('public_profile', username=chef.username) }}" class="chef-card">
+            <div class="rank-tag {% if loop.index == 1 %}rank-1{% elif loop.index == 2 %}rank-2{% elif loop.index == 3 %}rank-3{% endif %}">
+                Rank #{{ loop.index }}
+            </div>
+
+            <div class="avatar">
+                {% if chef.profile_pic %}
+                    <img src="{{ url_for('static', filename='uploads/profiles/' + chef.profile_pic) }}" alt="{{ chef.display_name }}">
+                {% else %}
+                    {{ chef.username[0]|upper }}
+                {% endif %}
+            </div>
+
+            <h3>{{ chef.display_name or chef.username.capitalize() }}</h3>
+            <p class="username-tag">@{{ chef.username }}</p>
+
+            <div class="stats">
+                <div class="stat-box">
+                    <span>{{ chef.followers|length }}</span>
+                    <label>Followers</label>
+                </div>
+                <div class="stat-box">
+                    <span>{{ chef.recipe_count }}</span>
+                    <label>Recipes</label>
+                </div>
+            </div>
+        </a>
+        {% else %}
+        <div class="empty-state">
+            <div style="font-size: 4rem; margin-bottom: 20px;">🍽️</div>
+            <h2 style="color: #475569;">No chefs found here yet.</h2>
+            <p style="color: #94a3b8; margin-bottom: 30px;">This culinary circle hasn't started growing yet.</p>
+            <a href="{{ url_for('chefs_list') }}" style="background: var(--primary); color: white; padding: 15px 30px; border-radius: 15px; text-decoration: none; font-weight: 700; box-shadow: 0 10px 15px rgba(16, 185, 129, 0.2);">Discover New Chefs</a>
+        </div>
+        {% endfor %}
+    </div>
+</body>
+</html>

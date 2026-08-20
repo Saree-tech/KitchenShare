@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ recipe.title }} | KitchenShare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-light: #ecfdf5;
+            --dark: #0f172a;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-color: #f8fafc;
+            --white: #ffffff;
+            --danger: #ef4444;
+            --radius: 24px;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            line-height: 1.7; 
+            background: var(--bg-color); 
+            margin: 0; 
+            color: var(--text-main); 
+        }
+
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        /* --- Navigation --- */
+        nav { 
+            background: rgba(255, 255, 255, 0.95); 
+            backdrop-filter: blur(10px);
+            padding: 1.2rem 8%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            box-shadow: 0 1px 0 rgba(0,0,0,0.05); 
+            position: sticky; top: 0; z-index: 1000; 
+        }
+        
+        .logo { font-size: 1.5rem; font-weight: 800; color: var(--dark); text-decoration: none; letter-spacing: -1px; }
+        .logo span { color: var(--primary); }
+        nav a { color: var(--text-main); text-decoration: none; margin-left: 25px; font-weight: 700; font-size: 0.9rem; }
+        nav a:hover { color: var(--primary); }
+
+        /* --- Hero Header --- */
+        .recipe-header { 
+            height: 500px; 
+            background: linear-gradient(rgba(15, 23, 42, 0.2), rgba(15, 23, 42, 0.8)), 
+                        url("{{ url_for('static', filename='uploads/' + recipe.image_url) if recipe.image_url else 'https://images.unsplash.com/photo-1495521821757-a1efb6729352' }}"); 
+            background-size: cover; background-position: center; 
+            color: white; display: flex; align-items: flex-end; padding: 60px 8%; 
+        }
+
+        .header-content h1 { margin: 0; font-size: clamp(2.5rem, 6vw, 4rem); line-height: 1.1; }
+        
+        .chef-attribution { 
+            margin-top: 15px;
+            display: inline-flex; 
+            align-items: center; 
+            gap: 12px; 
+            text-decoration: none;
+            color: white;
+            padding: 8px 16px;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 50px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+        .chef-attribution:hover { background: rgba(255,255,255,0.2); transform: scale(1.02); }
+        .chef-attribution span { font-weight: 700; font-size: 1.1rem; }
+
+        /* --- Main Content --- */
+        .main-content { 
+            max-width: 950px; 
+            margin: -60px auto 60px; 
+            background: var(--white); 
+            padding: 50px; 
+            border-radius: var(--radius); 
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.08); 
+        }
+
+        .interaction-bar { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            background: #f1f5f9; 
+            padding: 25px 35px; 
+            border-radius: 20px; 
+            margin: 40px 0;
+            border: 1px solid #e2e8f0;
+        }
+
+        .action-buttons { display: flex; align-items: center; gap: 12px; }
+
+        .btn-like, .btn-follow { 
+            padding: 12px 24px; 
+            border-radius: 50px; 
+            text-decoration: none; 
+            font-weight: 800; 
+            display: flex; 
+            align-items: center; 
+            gap: 8px; 
+            font-size: 0.9rem;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1);
+        }
+
+        /* FIXED: Logic check for session['user'] instead of user_id */
+        .liked { background: var(--dark); color: white; border: none; }
+        .not-liked { background: var(--white); color: var(--danger); border: 2px solid #fee2e2; }
+        .btn-follow { background: var(--primary); color: white; }
+        .btn-following { background: #e2e8f0; color: var(--dark); }
+
+        .region-badge {
+            text-align: right;
+            padding-left: 20px;
+            border-left: 2px solid #cbd5e1;
+        }
+        .region-label { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+        .region-value { font-size: 1.2rem; font-weight: 800; color: var(--dark); margin: 0; display: block; }
+
+        .section-title { font-size: 1.8rem; margin: 45px 0 25px; display: flex; align-items: center; gap: 12px; color: var(--dark); }
+        .ingredients-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; }
+        .ingredient-card { background: #f8fafc; padding: 16px 20px; border-radius: 14px; border: 1px solid #e2e8f0; font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 10px; }
+        .ingredient-card::before { content: "•"; color: var(--primary); font-size: 1.5rem; }
+
+        .method-box { white-space: pre-line; color: #334155; padding: 35px; background: #fff; border-radius: 20px; border: 2px solid #f1f5f9; font-size: 1.1rem; line-height: 1.8; }
+
+        .review-section { margin-top: 60px; border-top: 2px solid #f1f5f9; padding-top: 50px; }
+        .comment-card { margin-bottom: 35px; }
+        
+        .comment-bubble {
+            background: #fff; padding: 25px; border-radius: 20px; border: 1px solid #e2e8f0; position: relative;
+        }
+
+        .comment-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; font-weight: 800; color: var(--dark); text-decoration: none; }
+        .user-avatar { width: 36px; height: 36px; background: #cbd5e1; border-radius: 10px; display: flex; align-items: center; justify-content: center; color: white; font-size: 0.9rem; text-transform: uppercase; }
+
+        .btn-post-main { background: var(--dark); color: white; border: none; padding: 18px 35px; border-radius: 14px; font-weight: 800; cursor: pointer; margin-top: 15px; width: 100%; }
+
+        @media (max-width: 768px) {
+            .interaction-bar { flex-direction: column; gap: 20px; text-align: center; }
+            .region-badge { border-left: none; border-top: 2px solid #e2e8f0; padding: 20px 0 0 0; width: 100%; text-align: center; }
+            .main-content { padding: 30px 20px; margin-top: -40px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/" class="logo">Kitchen<span>Share.</span></a>
+        <div>
+            <a href="/explore">Explore</a>
+            <a href="/dashboard">My Kitchen</a>
+        </div>
+    </nav>
+
+    <div class="recipe-header">
+        <div class="header-content">
+            <h1>{{ recipe.title }}</h1>
+            <a href="{{ url_for('public_profile', username=recipe.author) }}" class="chef-attribution">
+                <div class="user-avatar" style="background: var(--primary);">{{ recipe.author[0] }}</div>
+                <span>Shared by @{{ recipe.author }}</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="interaction-bar">
+            <div class="action-buttons">
+                <a href="{{ url_for('like_recipe', recipe_id=recipe._id) }}" class="btn-like {% if session['user'] in recipe.liked_by %}liked{% else %}not-liked{% endif %}">
+                    {% if session['user'] in recipe.liked_by %}❤️ Saved{% else %}🤍 Like{% endif %}
+                </a>
+
+                {% if session['user'] and session['user'] != recipe.author %}
+                <a href="{{ url_for('follow_user', target_username=recipe.author) }}" class="btn-follow {% if is_following %}btn-following{% endif %}">
+                    {% if is_following %}Following{% else %}+ Follow Chef{% endif %}
+                </a>
+                {% endif %}
+                
+                <strong style="font-size: 1.1rem; color: var(--dark); margin-left: 10px;">{{ recipe.likes }} likes</strong>
+            </div>
+
+            <div class="region-badge">
+                <span class="region-label">Cuisine Style</span>
+                <span class="region-value">{{ recipe.cuisine }}</span>
+            </div>
+        </div>
+
+        <h3 class="section-title"><span>🛒</span> Ingredients</h3>
+        <div class="ingredients-grid">
+            {% for item in recipe.ingredients %}
+                {% if item.strip() %}
+                    <div class="ingredient-card">{{ item }}</div>
+                {% endif %}
+            {% endfor %}
+        </div>
+
+        <h3 class="section-title"><span>🔥</span> Preparation Method</h3>
+        <div class="method-box">{{ recipe.description }}</div>
+
+        <div class="review-section">
+            <h3 class="section-title"><span>💬</span> Community Reviews</h3>
+            
+            {% if session['user'] %}
+            <form action="{{ url_for('add_comment', recipe_id=recipe._id) }}" method="POST" style="margin-bottom: 50px;">
+                <textarea name="comment_text" rows="4" placeholder="How did it taste? Share your experience..." 
+                    style="width: 100%; padding: 25px; border-radius: 20px; border: 2px solid #f1f5f9; font-family: inherit; font-size: 1rem; resize: none;" required></textarea>
+                <button type="submit" class="btn-post-main">Post My Review</button>
+            </form>
+            {% endif %}
+
+            <div class="comments-container">
+                {% for comment in recipe.comments %}
+                <div class="comment-card">
+                    <div class="comment-bubble">
+                        <a href="{{ url_for('public_profile', username=comment.user) }}" class="comment-header">
+                            <div class="user-avatar">{{ comment.user[0] }}</div>
+                            <span>@{{ comment.user }}</span>
+                        </a>
+                        <p style="margin: 0; color: #475569; font-size: 1.05rem; padding-left: 45px;">{{ comment.text }}</p>
+                    </div>
+                </div>
+                {% else %}
+                <div style="text-align: center; color: var(--text-muted); padding: 40px; background: #f8fafc; border-radius: 20px; border: 2px dashed #e2e8f0;">
+                    <p style="margin: 0; font-weight: 600;">No reviews yet. Be the first to cook and comment!</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</body>
+</html>

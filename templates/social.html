@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Social Connections | KitchenShare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --dark: #0f172a;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-color: #f8fafc;
+            --white: #ffffff;
+            --danger: #ef4444;
+            --radius: 24px;
+        }
+
+        * { box-sizing: border-box; transition: all 0.25s ease; }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: var(--bg-color); 
+            margin: 0; 
+            color: var(--text-main);
+            padding: 60px 5%;
+        }
+
+        .container { max-width: 1100px; margin: 0 auto; }
+
+        /* --- Header --- */
+        .header { 
+            margin-bottom: 50px; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+        }
+        
+        .header h1 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 2.5rem; 
+            margin: 0; 
+            color: var(--dark);
+        }
+
+        .back-btn { 
+            text-decoration: none; 
+            color: var(--text-main); 
+            font-weight: 700; 
+            font-size: 0.9rem;
+            background: var(--white); 
+            padding: 12px 24px; 
+            border-radius: 14px;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .back-btn:hover { transform: translateX(-5px); box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1); }
+
+        /* --- Social Grid --- */
+        .social-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .connection-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.04);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+
+        h2 { 
+            font-size: 1.4rem; 
+            font-weight: 800; 
+            margin: 0; 
+            color: var(--dark);
+        }
+
+        .count-badge { 
+            background: var(--dark); 
+            color: white;
+            padding: 4px 14px; 
+            border-radius: 50px; 
+            font-size: 0.85rem; 
+            font-weight: 700;
+        }
+
+        /* --- User Lists --- */
+        .user-list { list-style: none; padding: 0; margin: 0; }
+        
+        .user-item { 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            padding: 18px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .user-item:last-child { border-bottom: none; }
+
+        .user-info { display: flex; align-items: center; gap: 15px; }
+        
+        .avatar { 
+            width: 48px; 
+            height: 48px; 
+            background: linear-gradient(135deg, #e2e8f0 0%, #cbd5e1 100%); 
+            border-radius: 16px; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            font-weight: 800; 
+            color: var(--dark);
+            font-size: 1.1rem;
+            text-transform: uppercase;
+        }
+
+        .user-details strong { display: block; font-size: 1rem; color: var(--dark); }
+        .user-details span { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+
+        /* --- Buttons --- */
+        .action-link {
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 700;
+            padding: 8px 18px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .unfollow-btn { 
+            background: #f8fafc; 
+            color: var(--text-muted);
+            border: 1px solid #e2e8f0;
+        }
+        .unfollow-btn:hover { 
+            background: #fee2e2; 
+            color: var(--danger); 
+            border-color: #fecaca;
+        }
+        
+        .follow-back-btn { 
+            background: var(--primary); 
+            color: white; 
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.2);
+        }
+        .follow-back-btn:hover { 
+            background: var(--primary-dark); 
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(16, 185, 129, 0.3);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 0;
+            color: var(--text-muted);
+        }
+        .empty-state span {
+            display: block;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            filter: grayscale(1);
+            opacity: 0.5;
+        }
+
+        @media (max-width: 850px) {
+            .social-grid { grid-template-columns: 1fr; }
+            .header { flex-direction: column; align-items: flex-start; gap: 20px; }
+            body { padding: 40px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <div>
+                <h1>Connections</h1>
+                <p style="color: var(--text-muted); margin-top: 5px; font-weight: 500;">Manage your culinary network</p>
+            </div>
+            <div style="display: flex; gap: 15px;">
+                <a href="/" class="back-btn" style="background: var(--primary); color: white;">Explore More</a>
+                <a href="/dashboard" class="back-btn">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+                    Dashboard
+                </a>
+            </div>
+        </div>
+
+        <div class="social-grid">
+            <div class="connection-card">
+                <div class="card-header">
+                    <h2>Followers</h2>
+                    <span class="count-badge">{{ followers|length }}</span>
+                </div>
+                
+                <ul class="user-list">
+                    {% for follower in followers %}
+                    <li class="user-item">
+                        <div class="user-info">
+                            <div class="avatar">{{ follower[0] }}</div>
+                            <div class="user-details">
+                                <strong>@{{ follower }}</strong>
+                                <span>Chef Fan</span>
+                            </div>
+                        </div>
+                        {% if follower not in following %}
+                        <a href="/follow/{{ follower }}" class="action-link follow-back-btn">Follow Back</a>
+                        {% endif %}
+                    </li>
+                    {% else %}
+                    <div class="empty-state">
+                        <span>👩‍🍳</span>
+                        <p>No followers yet. Keep sharing your recipes to grow your audience!</p>
+                    </div>
+                    {% endfor %}
+                </ul>
+            </div>
+
+            <div class="connection-card">
+                <div class="card-header">
+                    <h2>Following</h2>
+                    <span class="count-badge">{{ following|length }}</span>
+                </div>
+                
+                <ul class="user-list">
+                    {% for person in following %}
+                    <li class="user-item">
+                        <div class="user-info">
+                            <div class="avatar" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">{{ person[0] }}</div>
+                            <div class="user-details">
+                                <strong>@{{ person }}</strong>
+                                <span>Master Chef</span>
+                            </div>
+                        </div>
+                        <a href="/follow/{{ person }}" class="action-link unfollow-btn">Unfollow</a>
+                    </li>
+                    {% else %}
+                    <div class="empty-state">
+                        <span>🔍</span>
+                        <p>You aren't following any chefs yet. Explore the kitchen to find inspiration!</p>
+                    </div>
+                    {% endfor %}
+                </ul>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KitchenShare | Discover Culinary Excellence</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-soft: #ecfdf5;
+            --dark: #0f172a;
+            --muted: #64748b;
+            --light: #f8fafc;
+            --white: #ffffff;
+            --radius: 24px;
+            --shadow-sm: 0 4px 6px -1px rgba(0,0,0,0.05);
+            --shadow-lg: 0 20px 25px -5px rgba(0,0,0,0.05);
+            --danger: #ef4444;
+            --border: #e2e8f0;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background-color: var(--white); 
+            margin: 0; 
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+
+        /* --- Navigation --- */
+        nav { 
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 0.8rem 8%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            border-bottom: 1px solid #f1f5f9;
+            height: 80px;
+        }
+
+        .logo { 
+            font-size: 1.6rem; 
+            font-weight: 800; 
+            color: var(--dark); 
+            text-decoration: none;
+            letter-spacing: -1px;
+        }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; align-items: center; gap: 25px; }
+        .nav-links a { 
+            color: var(--dark); 
+            text-decoration: none; 
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .nav-links a:hover { color: var(--primary); }
+
+        .user-profile-tab {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 6px 14px;
+            background: var(--light);
+            border-radius: 50px;
+            text-decoration: none;
+            color: var(--dark);
+            border: 1px solid var(--border);
+            margin-left: 10px;
+        }
+        .user-profile-tab:hover {
+            background: var(--primary-soft);
+            border-color: var(--primary);
+        }
+        
+        .nav-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+            background: var(--primary);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 0.8rem;
+            overflow: hidden;
+        }
+
+        .btn-nav { 
+            background: var(--dark); 
+            color: white !important; 
+            padding: 10px 22px; 
+            border-radius: 12px; 
+            font-weight: 700;
+        }
+        .btn-nav:hover { background: var(--primary); transform: translateY(-2px); }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 100px 8% 120px;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-content { flex: 1.2; }
+        .hero-image { flex: 0.8; position: relative; }
+        .hero-image img {
+            width: 100%;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .hero h1 { font-size: 4rem; line-height: 1.1; margin-bottom: 25px; }
+        .hero p { font-size: 1.2rem; color: var(--muted); margin-bottom: 40px; max-width: 550px; }
+
+        /* --- Search Bar --- */
+        .search-wrap {
+            background: var(--white);
+            padding: 8px;
+            border-radius: 20px;
+            display: flex;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #e2e8f0;
+            max-width: 600px;
+        }
+
+        .search-wrap input {
+            flex: 1; border: none; padding: 15px 20px; font-size: 1rem; outline: none; font-family: inherit;
+        }
+
+        .search-wrap button {
+            background: var(--primary); color: var(--white); border: none;
+            padding: 0 30px; border-radius: 15px; font-weight: 700; cursor: pointer;
+        }
+
+        /* --- Main Content Grid --- */
+        .main-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 80px 8%;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 60px;
+        }
+
+        .section-heading { margin-bottom: 50px; }
+        .section-heading h2 { font-size: 2.5rem; margin: 0; }
+
+        .recipe-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 40px;
+        }
+
+        .recipe-card { text-decoration: none; color: inherit; display: block; }
+        .img-container {
+            position: relative;
+            height: 380px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            margin-bottom: 20px;
+            background: var(--light);
+        }
+        .recipe-card img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .recipe-card:hover img { transform: scale(1.08); }
+
+        .badge {
+            position: absolute; top: 20px; left: 20px;
+            background: var(--white); padding: 6px 14px; border-radius: 10px;
+            font-size: 0.75rem; font-weight: 800; color: var(--primary);
+            z-index: 10; box-shadow: var(--shadow-sm);
+        }
+
+        .recipe-card h3 { font-size: 1.6rem; margin: 0 0 10px 0; }
+        .recipe-meta { display: flex; justify-content: space-between; color: var(--muted); font-weight: 600; font-size: 0.9rem; }
+        
+        .author-link { 
+            color: var(--primary); 
+            text-decoration: none; 
+            font-weight: 700;
+        }
+        .author-link:hover { text-decoration: underline; }
+
+        /* --- Sidebar --- */
+        .sidebar { position: sticky; top: 120px; height: fit-content; }
+        .widget {
+            background: var(--light);
+            padding: 30px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+        }
+        .widget h4 { font-family: 'Plus Jakarta Sans'; margin-top: 0; font-size: 1.1rem; border-bottom: 2px solid #e2e8f0; padding-bottom: 15px; margin-bottom: 20px; }
+
+        .chef-item {
+            display: flex; align-items: center; gap: 15px; margin-bottom: 20px;
+            text-decoration: none; color: inherit;
+        }
+        
+        .chef-avatar {
+            width: 45px; height: 45px; border-radius: 12px; background: var(--dark);
+            color: white; display: flex; align-items: center; justify-content: center; font-weight: 800;
+            text-transform: uppercase; overflow: hidden;
+        }
+        .chef-avatar img { width: 100%; height: 100%; object-fit: cover; }
+
+        .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .stat-card { background: var(--white); padding: 15px; border-radius: 15px; text-align: center; box-shadow: var(--shadow-sm); }
+        .stat-card span { display: block; font-size: 1.2rem; font-weight: 800; color: var(--primary); }
+        .stat-card label { font-size: 0.7rem; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+
+        @media (max-width: 1100px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 60px; }
+            .hero p { margin: 0 auto 40px; }
+            .search-wrap { margin: 0 auto; }
+            .main-wrapper { grid-template-columns: 1fr; }
+            .sidebar { display: none; }
+            .nav-links { gap: 15px; }
+            .user-profile-tab span { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="{{ url_for('index') }}" class="logo">Kitchen<span>Share.</span></a>
+        
+        <div class="nav-links">
+            <a href="{{ url_for('explore') }}">Explore</a>
+            <a href="{{ url_for('chefs_list') }}">Chefs</a>
+            
+            {% if session.user %}
+                <a href="{{ url_for('inbox') }}">Inbox</a>
+                
+                <a href="{{ url_for('dashboard') }}" class="user-profile-tab">
+                    {% if session.profile_pic %}
+                        <img src="{{ url_for('static', filename='uploads/profiles/' + session.profile_pic) }}" class="nav-avatar" alt="Profile">
+                    {% else %}
+                        <div class="nav-avatar">{{ session.user[0] | upper }}</div>
+                    {% endif %}
+                    <span>@{{ session.user }}</span>
+                </a>
+
+                <a href="{{ url_for('upload') }}" class="btn-nav">Post Recipe</a>
+                <a href="{{ url_for('logout') }}" style="color: var(--danger); font-size: 0.8rem; font-weight: 700;">Logout</a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+                <a href="{{ url_for('signup') }}" class="btn-nav">Join Community</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <p class="serif" style="font-style: italic; color: var(--primary); margin-bottom: 10px;">Welcome to the Global Table</p>
+            <h1>Every dish tells a <br><span>Unique Story.</span></h1>
+            <p>Join a curated community of culinary enthusiasts. Share your legacy, discover secret ingredients, and master the art of cooking.</p>
+            
+            <form method="GET" action="{{ url_for('explore') }}" class="search-wrap">
+                <input type="text" name="search" placeholder="Search by ingredient, dish or chef..." value="{{ request.args.get('search', '') }}">
+                <button type="submit">Discover</button>
+            </form>
+        </div>
+        <div class="hero-image">
+            <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?w=800" alt="Cooking Masterpiece">
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+        <main>
+            <div class="section-heading">
+                <h2>Featured Creations</h2>
+            </div>
+
+            <div class="recipe-grid">
+                {% if recipes %}
+                    {% for recipe in recipes %}
+                    <div class="recipe-item">
+                        <a href="{{ url_for('recipe_detail', recipe_id=recipe._id) }}" class="recipe-card">
+                            <div class="img-container">
+                                <span class="badge">{{ recipe.cuisine or 'General' }}</span>
+                                {% if recipe.image_url %}
+                                    <img src="{{ url_for('static', filename='uploads/' + recipe.image_url) }}" alt="{{ recipe.title }}">
+                                {% else %}
+                                    <img src="https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800" alt="Food">
+                                {% endif %}
+                            </div>
+                            <h3>{{ recipe.title }}</h3>
+                        </a>
+                        <div class="recipe-meta">
+                            <span>By 
+                                <a href="{{ url_for('public_profile', username=recipe.author) }}" class="author-link">
+                                    @{{ recipe.author }}
+                                </a>
+                            </span>
+                            <span style="color: var(--danger);">❤️ {{ recipe.likes|length if recipe.likes is iterable else (recipe.likes or 0) }}</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div style="text-align: center; padding: 50px; background: var(--light); border-radius: var(--radius); grid-column: 1 / -1;">
+                        <p style="color: var(--muted); font-weight: 600;">No recipes found. Start by sharing your own!</p>
+                        <a href="{{ url_for('upload') }}" class="author-link">Post a Recipe →</a>
+                    </div>
+                {% endif %}
+            </div>
+        </main>
+
+        <aside class="sidebar">
+            <div class="widget">
+                <h4>Top Creators</h4>
+                {% for chef in top_creators %}
+                <a href="{{ url_for('public_profile', username=chef.username) }}" class="chef-item">
+                    <div class="chef-avatar" {% if loop.index is even %}style="background:var(--primary)"{% endif %}>
+                        {% if chef.profile_pic %}
+                            <img src="{{ url_for('static', filename='uploads/profiles/' + chef.profile_pic) }}" alt="{{ chef.username }}">
+                        {% else %}
+                            {{ chef.username[0] }}
+                        {% endif %}
+                    </div>
+                    <div>
+                        <b style="display:block;">@{{ chef.username }}</b>
+                        <small style="color:var(--muted)">{{ chef.followers|length if chef.followers else 0 }} Followers</small>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+
+            <div class="widget">
+                <h4>Community Stats</h4>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <span>{{ stats.total_recipes or 0 }}</span>
+                        <label>Recipes</label>
+                    </div>
+                    <div class="stat-card">
+                        <span>{{ stats.total_users or 0 }}</span>
+                        <label>Chefs</label>
+                    </div>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--muted); margin-top: 20px; text-align: center;">
+                    Join the {{ stats.total_users or 0 }} people sharing their passion for food daily.
+                </p>
+            </div>
+
+            <div class="widget" style="background: var(--dark); color: white;">
+                <h4 style="color: var(--primary); border-color: #334155;">Daily Chef Tip</h4>
+                <p style="font-size: 0.85rem; opacity: 0.8; margin: 0; font-style: italic;">
+                    "{{ daily_tip or 'Season your food at every stage of cooking for the best flavor.' }}"
+                </p>
+            </div>
+        </aside>
+    </div>
+
+    <footer style="background: var(--light); padding: 80px 8% 40px; margin-top: 100px; border-top: 1px solid #e2e8f0;">
+        <div style="text-align: center;">
+            <a href="{{ url_for('index') }}" class="logo">Kitchen<span>Share.</span></a>
+            <p style="color: var(--muted); margin: 20px 0;">The most trusted social network for culinary experts.</p>
+            <div style="border-top: 1px solid #e2e8f0; margin-top: 50px; padding-top: 30px; font-size: 0.8rem; color: var(--muted);">
+                &copy; 2025 KitchenShare Community. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+</body> 
+</html>

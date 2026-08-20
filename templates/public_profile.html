@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chef {{ chef.display_name or chef.username }} | KitchenShare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-soft: #ecfdf5;
+            --dark: #0f172a;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --bg-color: #ffffff;
+            --border: #e2e8f0;
+            --radius: 24px;
+        }
+
+        * { box-sizing: border-box; transition: all 0.3s ease; }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            margin: 0; 
+            background: var(--bg-color); 
+            color: var(--text-main);
+        }
+
+        /* --- Navigation --- */
+        nav { 
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(15px);
+            padding: 0.8rem 8%; 
+            display: flex; 
+            justify-content: space-between; 
+            align-items: center; 
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+            border-bottom: 1px solid var(--border);
+            height: 80px;
+        }
+
+        .logo { font-size: 1.6rem; font-weight: 800; color: var(--dark); text-decoration: none; letter-spacing: -1px; }
+        .logo span { color: var(--primary); }
+
+        .nav-links { display: flex; align-items: center; gap: 25px; }
+        .nav-links a { color: var(--dark); text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+
+        .user-profile-tab {
+            display: flex; align-items: center; gap: 12px; padding: 6px 14px;
+            background: var(--primary-soft); border-radius: 50px; text-decoration: none;
+            color: var(--dark); border: 1px solid var(--primary); margin-left: 10px;
+        }
+
+        .nav-avatar {
+            width: 32px; height: 32px; border-radius: 50%; object-fit: cover;
+            background: var(--primary); color: white; display: flex;
+            align-items: center; justify-content: center; font-weight: 800; font-size: 0.8rem;
+            overflow: hidden;
+        }
+
+        .container { max-width: 935px; margin: 0 auto; padding: 30px 20px; }
+
+        /* --- Profile Header --- */
+        header {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-bottom: 44px;
+            padding-bottom: 44px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-pic {
+            width: 150px; height: 150px;
+            background: var(--dark); border-radius: 40px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 4rem; font-weight: 800; color: white;
+            flex-shrink: 0; box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+        .profile-pic img { width: 100%; height: 100%; object-fit: cover; }
+
+        .profile-info { flex: 1; }
+        .profile-info h1 {
+            font-size: 1.8rem; font-weight: 800; margin: 0 0 15px 0;
+            display: flex; align-items: center; gap: 15px;
+        }
+
+        .action-btns { display: flex; gap: 10px; }
+
+        .btn {
+            padding: 8px 24px; border-radius: 12px; font-weight: 700;
+            cursor: pointer; text-decoration: none; font-size: 0.85rem;
+            border: none; display: inline-flex; align-items: center; transition: 0.2s;
+        }
+
+        .btn-follow { background: var(--primary); color: white; }
+        .btn-follow:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); }
+        .btn-following { background: var(--border); color: var(--dark); }
+        
+        .btn-message { background: var(--dark); color: white; }
+
+        .stats {
+            display: flex; gap: 30px; margin-bottom: 20px;
+            list-style: none; padding: 0;
+        }
+        .stats li { font-size: 0.95rem; }
+        .stats b { color: var(--dark); font-weight: 800; }
+
+        .bio-section h2 { font-size: 1.1rem; margin: 0; font-weight: 700; color: var(--dark); }
+        .bio-section p { margin: 8px 0; line-height: 1.6; color: var(--text-muted); }
+        .specialty-badge {
+            background: var(--primary-soft); color: var(--primary-dark);
+            padding: 4px 12px; border-radius: 20px;
+            font-size: 0.7rem; font-weight: 800; text-transform: uppercase;
+        }
+
+        /* --- Recipe Grid --- */
+        .grid-nav {
+            display: flex; justify-content: center;
+            border-top: 1px solid var(--border); margin-bottom: 30px;
+        }
+        .grid-nav-item {
+            border-top: 2px solid var(--dark); margin-top: -1px;
+            padding: 15px 0; font-size: 0.75rem; font-weight: 800;
+            text-transform: uppercase; letter-spacing: 1px;
+            display: flex; align-items: center; gap: 8px;
+        }
+
+        .recipe-grid {
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+        }
+
+        .grid-item {
+            position: relative; aspect-ratio: 1 / 1;
+            overflow: hidden; border-radius: 15px;
+        }
+        .grid-item img { width: 100%; height: 100%; object-fit: cover; }
+
+        .grid-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.6); display: flex;
+            align-items: center; justify-content: center;
+            color: white; font-weight: 800; opacity: 0;
+        }
+        .grid-item:hover .grid-overlay { opacity: 1; }
+
+        /* --- Modal --- */
+        #msgModal {
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(8px);
+            z-index: 9999; align-items: center; justify-content: center;
+        }
+        .modal-content {
+            background: white; padding: 40px; border-radius: var(--radius);
+            width: 90%; max-width: 500px;
+        }
+        .msg-textarea {
+            width: 100%; border: 1px solid var(--border); border-radius: 12px;
+            padding: 15px; font-family: inherit; margin: 20px 0; outline: none;
+        }
+        .msg-textarea:focus { border-color: var(--primary); }
+
+        @media (max-width: 768px) {
+            header { flex-direction: column; text-align: center; gap: 20px; }
+            .recipe-grid { grid-template-columns: repeat(2, 1fr); }
+            .stats { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="{{ url_for('index') }}" class="logo">Kitchen<span>Share.</span></a>
+        <div class="nav-links">
+            <a href="{{ url_for('explore') }}">Explore</a>
+            {% if session.user %}
+                <a href="{{ url_for('inbox') }}">Inbox</a>
+                <a href="{{ url_for('dashboard') }}" class="user-profile-tab">
+                    {% if session.profile_pic %}
+                        <img src="{{ url_for('static', filename='uploads/profiles/' + session.profile_pic) }}" class="nav-avatar" alt="Profile">
+                    {% else %}
+                        <div class="nav-avatar">{{ session.user[0] | upper }}</div>
+                    {% endif %}
+                    <span>@{{ session.user }}</span>
+                </a>
+            {% else %}
+                <a href="{{ url_for('login') }}">Login</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        <header>
+            <div class="profile-pic">
+                {% if chef.profile_pic %}
+                    <img src="{{ url_for('static', filename='uploads/profiles/' + chef.profile_pic) }}" alt="{{ chef.username }}">
+                {% else %}
+                    {{ chef.username[0]|upper }}
+                {% endif %}
+            </div>
+            
+            <div class="profile-info">
+                <h1>
+                    {{ chef.username }}
+                    <div class="action-btns">
+                        {% if session.get('user') != chef.username %}
+                            <a href="/follow/{{ chef.username }}" class="btn {{ 'btn-following' if is_following else 'btn-follow' }}">
+                                {{ 'Unfollow' if is_following else 'Follow' }}
+                            </a>
+                            <button onclick="document.getElementById('msgModal').style.display='flex'" class="btn btn-message">Message</button>
+                        {% else %}
+                            <a href="/settings" class="btn btn-following">Edit Profile</a>
+                        {% endif %}
+                    </div>
+                </h1>
+                
+                <ul class="stats">
+                    <li><b>{{ recipes|length }}</b> recipes</li>
+                    <li><b>{{ chef.followers|length if chef.followers else 0 }}</b> followers</li>
+                    <li><b>{{ chef.following|length if chef.following else 0 }}</b> following</li>
+                </ul>
+
+                <div class="bio-section">
+                    <h2>
+                        {{ chef.display_name or chef.username }} 
+                        {% if chef.specialty %}
+                        <span class="specialty-badge">{{ chef.specialty }}</span>
+                        {% endif %}
+                    </h2>
+                    <p>{{ chef.bio or "This chef hasn't shared a bio yet." }}</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="grid-nav">
+            <div class="grid-nav-item">Recipes</div>
+        </div>
+
+        <div class="recipe-grid">
+            {% for recipe in recipes %}
+            <a href="{{ url_for('recipe_detail', recipe_id=recipe._id) }}" class="grid-item">
+                <img src="{{ url_for('static', filename='uploads/' + recipe.image_url) if recipe.image_url else 'https://images.unsplash.com/photo-1495521821757-a1efb6729352' }}" alt="{{ recipe.title }}">
+                <div class="grid-overlay">
+                    <span>❤️ {{ recipe.likes|length if recipe.likes is iterable else (recipe.likes or 0) }}</span>
+                </div>
+            </a>
+            {% else %}
+            <div style="grid-column: 1/-1; text-align: center; padding: 60px 0; color: var(--text-muted);">
+                <p>No recipes posted yet.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+    <div id="msgModal">
+        <div class="modal-content">
+            <h3 style="font-family: 'Playfair Display', serif; margin: 0;">Message @{{ chef.username }}</h3>
+            <p style="color: var(--text-muted); font-size: 0.85rem; margin-top: 10px;">Send a private inquiry to this chef.</p>
+            
+            <form action="{{ url_for('send_direct_message', recipient_username=chef.username) }}" method="POST">
+                <textarea name="message_content" class="msg-textarea" rows="4" placeholder="Write your message..." required></textarea>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button type="submit" class="btn btn-follow" style="flex: 1; justify-content: center;">Send Message</button>
+                    <button type="button" onclick="document.getElementById('msgModal').style.display='none'" class="btn btn-following">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        window.onclick = function(event) {
+            let modal = document.getElementById('msgModal');
+            if (event.target == modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+
+</body>
+</html>

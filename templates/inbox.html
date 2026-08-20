@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chef Messages | KitchenShare</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-light: #ecfdf5;
+            --bg: #f8fafc;
+            --border: #e2e8f0;
+            --white: #ffffff;
+            --dark: #0f172a;
+            --text-muted: #64748b;
+        }
+
+        * { box-sizing: border-box; transition: all 0.2s ease; }
+        
+        body, html { 
+            height: 100%; 
+            margin: 0; 
+            overflow: hidden; 
+        }
+
+        body { 
+            font-family: 'Plus Jakarta Sans', sans-serif; 
+            background: var(--bg); 
+            display: flex; 
+            flex-direction: column; 
+            color: var(--dark);
+        }
+        
+        .top-nav {
+            padding: 0 40px;
+            height: 70px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+            z-index: 100;
+        }
+
+        .btn-back {
+            text-decoration: none;
+            color: var(--text-muted);
+            font-weight: 700;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-back:hover { color: var(--primary); transform: translateX(-3px); }
+
+        .messaging-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            flex-grow: 1; 
+            background: var(--white);
+            overflow: hidden;
+        }
+
+        .sidebar { 
+            border-right: 1px solid var(--border); 
+            background: #fdfdfd; 
+            display: flex; 
+            flex-direction: column; 
+        }
+        
+        .sidebar-header { 
+            padding: 25px; 
+            font-size: 1.1rem;
+            font-weight: 800; 
+            border-bottom: 1px solid var(--border); 
+        }
+
+        .contact-list { overflow-y: auto; flex: 1; }
+        
+        .contact-item { 
+            padding: 18px 25px; 
+            border-bottom: 1px solid #f8fafc; 
+            cursor: pointer; 
+            text-decoration: none;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .contact-item:hover { background: #f1f5f9; }
+        .contact-item.active { 
+            background: var(--primary-light); 
+            border-left: 4px solid var(--primary); 
+        }
+
+        .avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            background: var(--dark);
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .chat-area { display: flex; flex-direction: column; background: var(--white); }
+        
+        .chat-header { 
+            padding: 15px 30px; 
+            border-bottom: 1px solid var(--border); 
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--white);
+            z-index: 10;
+        }
+
+        .header-meta { display: flex; align-items: center; gap: 15px; }
+        .header-info h3 { margin: 0; font-size: 1.1rem; font-weight: 800; }
+
+        .messages-display { 
+            flex: 1; 
+            padding: 30px; 
+            overflow-y: auto; 
+            display: flex; 
+            flex-direction: column; 
+            gap: 12px; 
+            background: #fafafa;
+        }
+        
+        .bubble { 
+            max-width: 60%; 
+            padding: 14px 18px; 
+            border-radius: 18px; 
+            font-size: 0.95rem; 
+            line-height: 1.5; 
+            position: relative;
+        }
+        
+        .bubble.me { 
+            align-self: flex-end; 
+            background: var(--dark); 
+            color: white; 
+            border-bottom-right-radius: 4px; 
+        }
+        
+        .bubble.them { 
+            align-self: flex-start; 
+            background: var(--white); 
+            color: var(--dark); 
+            border-bottom-left-radius: 4px; 
+            border: 1px solid var(--border);
+        }
+
+        .msg-time { 
+            font-size: 0.65rem; 
+            opacity: 0.6; 
+            margin-top: 6px; 
+            display: block; 
+            text-align: right; 
+        }
+
+        .chat-input-area { 
+            padding: 20px 30px; 
+            border-top: 1px solid var(--border); 
+            background: var(--white);
+        }
+        
+        .chat-form { display: flex; gap: 12px; max-width: 1000px; margin: 0 auto; width: 100%; }
+        
+        .chat-form input { 
+            flex: 1; 
+            padding: 14px 20px; 
+            border: 1px solid var(--border); 
+            border-radius: 14px; 
+            outline: none; 
+            font-family: inherit;
+            background: var(--bg);
+        }
+
+        .btn-send { 
+            background: var(--primary); 
+            color: white; 
+            border: none; 
+            padding: 0 30px; 
+            border-radius: 14px; 
+            cursor: pointer; 
+            font-weight: 700;
+        }
+
+        .empty-state { 
+            flex: 1; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            color: var(--text-muted); 
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .messaging-container { grid-template-columns: 1fr; }
+            .sidebar.mobile-hide { display: none; }
+            .chat-area.mobile-hide { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-nav">
+        <a href="{{ url_for('dashboard') }}" class="btn-back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+            Back to Kitchen
+        </a>
+        <div style="font-weight: 800; font-size: 1.2rem; letter-spacing: -0.5px;">KitchenShare <span style="color: var(--primary);">Chat</span></div>
+        <div style="width: 150px; text-align: right; font-size: 0.8rem; font-weight: 600;">@{{ session['user'] }}</div>
+    </header>
+
+    <div class="messaging-container">
+        <div class="sidebar {{ 'mobile-hide' if chat_with else '' }}">
+            <div class="sidebar-header">Conversations</div>
+            <div class="contact-list">
+                {% for contact in contacts %}
+                <a href="{{ url_for('inbox', chat_with=contact) }}" class="contact-item {{ 'active' if contact == chat_with else '' }}">
+                    <div class="avatar">{{ contact[0] | upper }}</div>
+                    <div class="contact-info">
+                        <span class="contact-name">@{{ contact }}</span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="chat-area {{ 'mobile-hide' if not chat_with else '' }}">
+            {% if chat_with %}
+                <div class="chat-header">
+                    <div class="header-meta">
+                        <div class="avatar" style="background: var(--primary);">{{ chat_with[0] | upper }}</div>
+                        <div class="header-info">
+                            <h3>@{{ chat_with }}</h3>
+                            <span style="font-size: 0.75rem; color: var(--primary); font-weight: 600;">Active Conversation</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="messages-display" id="chatBox">
+                    {% for msg in active_chat_messages %}
+                        <div class="bubble {{ 'me' if msg.sender == session['user'] else 'them' }}">
+                            {{ msg.content or msg.message }}
+                            <span class="msg-time">
+                                {% if msg.timestamp %}
+                                    {{ msg.timestamp.strftime('%I:%M %p') }}
+                                {% endif %}
+                            </span>
+                        </div>
+                    {% endfor %}
+                </div>
+
+                <div class="chat-input-area">
+                    <form action="{{ url_for('send_direct_message', recipient_username=chat_with) }}" method="POST" class="chat-form">
+                        <input type="text" name="content" placeholder="Type a message..." required autocomplete="off" autofocus>
+                        <button type="submit" class="btn-send">Send</button>
+                    </form>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <div style="font-size: 4rem; margin-bottom: 10px;">👨‍🍳</div>
+                    <h3>Your Inbox</h3>
+                    <p>Select a chef to start chatting.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <script>
+        function scrollToBottom() {
+            const chatBox = document.getElementById('chatBox');
+            if(chatBox) {
+                chatBox.scrollTop = chatBox.scrollHeight;
+            }
+        }
+        window.onload = scrollToBottom;
+    </script>
+</body>
+</html>
